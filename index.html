@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Clickable prototype for the UNIMAK Integrated University Management System." />
+  <title>UNIMAK Integrated University Management System</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- LOGIN SCREEN -->
+  <section id="loginScreen" class="login-screen">
+    <div class="login-panel">
+      <div class="brand-block">
+        <div class="brand-mark" aria-hidden="true">UM</div>
+        <div>
+          <p class="eyebrow">University of Makeni</p>
+          <h1>Integrated University Management System</h1>
+          <p class="muted">One trusted system for admissions, registration, finance, accommodation and examinations.</p>
+        </div>
+      </div>
+
+      <form id="loginForm" class="login-form">
+        <div class="form-heading">
+          <h2>Sign in</h2>
+          <p>Use the demo details below to enter the prototype.</p>
+        </div>
+
+        <label>
+          User role
+          <select id="loginRole" required>
+            <option value="Student">Student</option>
+            <option value="Registry Officer">Registry Officer</option>
+            <option value="Finance Officer">Finance Officer</option>
+            <option value="Examinations Officer">Examinations Officer</option>
+            <option value="ICT Administrator">ICT Administrator</option>
+          </select>
+        </label>
+
+        <label>
+          Student/Staff ID
+          <input id="loginId" type="text" value="UNIMAK/CS/2026/0142" required />
+        </label>
+
+        <label>
+          Password
+          <div class="password-row">
+            <input id="loginPassword" type="password" value="demo123" required />
+            <button id="togglePassword" class="icon-btn" type="button" aria-label="Show password">Show</button>
+          </div>
+        </label>
+
+        <button class="btn primary full" type="submit">Sign in securely</button>
+
+        <div class="demo-note">
+          <strong>Demo access:</strong> ID: UNIMAK/CS/2026/0142 · Password: demo123
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- MAIN APPLICATION -->
+  <div id="appShell" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-mark small">UM</div>
+        <div>
+          <strong>UNIMAK IUMS</strong>
+          <span>Student Portal</span>
+        </div>
+      </div>
+
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-view="dashboardView"><span>⌂</span> Dashboard</button>
+        <button class="nav-item" data-view="applicationView"><span>▤</span> Application</button>
+        <button class="nav-item" data-view="registrationView"><span>✓</span> Registration</button>
+        <button class="nav-item" data-view="feesView"><span>₦</span> Fees & Payments</button>
+        <button class="nav-item" data-view="hostelView"><span>⌂</span> Hostel</button>
+        <button class="nav-item" data-view="examsView"><span>★</span> Examinations</button>
+        <button class="nav-item" data-view="profileView"><span>●</span> Profile</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <p><strong>Support</strong></p>
+        <p>ICT Help Desk</p>
+        <p>support@unimak.edu.sl</p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <button id="menuButton" class="icon-btn menu-btn" type="button" aria-label="Open navigation">☰</button>
+          <p class="eyebrow">2026/2027 Academic Year</p>
+          <h2 id="pageTitle">Dashboard</h2>
+        </div>
+
+        <div class="user-box">
+          <button id="notificationButton" class="notification-btn" type="button" aria-label="Notifications">
+            🔔 <span>3</span>
+          </button>
+          <div class="avatar">AM</div>
+          <div class="user-copy">
+            <strong id="currentUserName">ISHMEAL FOFANAH</strong>
+            <span id="currentUserRole">Student</span>
+          </div>
+          <button id="logoutButton" class="btn ghost compact" type="button">Logout</button>
+        </div>
+      </header>
+
+      <section class="content-area">
+        <!-- DASHBOARD -->
+        <section id="dashboardView" class="view active-view">
+          <div class="welcome-card">
+            <div>
+              <p class="eyebrow light">Welcome back</p>
+              <h2>ISHEMAL, your university records are connected.</h2>
+              <p>Track registration, confirmed payments, hostel allocation and verified results from one secure dashboard.</p>
+            </div>
+            <button class="btn light quick-nav" data-target="feesView">Check fee status</button>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card">
+              <span class="stat-icon">✓</span>
+              <div>
+                <p>Registration</p>
+                <strong id="dashboardRegistrationStatus">Completed</strong>
+                <small>Semester 1</small>
+              </div>
+            </article>
+            <article class="stat-card">
+              <span class="stat-icon">₦</span>
+              <div>
+                <p>Outstanding fees</p>
+                <strong id="dashboardOutstanding">SLE 2,500</strong>
+                <small id="dashboardPaymentStatus">Payment pending</small>
+              </div>
+            </article>
+            <article class="stat-card">
+              <span class="stat-icon">⌂</span>
+              <div>
+                <p>Hostel status</p>
+                <strong id="dashboardHostelStatus">Not allocated</strong>
+                <small>2026/2027</small>
+              </div>
+            </article>
+            <article class="stat-card">
+              <span class="stat-icon">★</span>
+              <div>
+                <p>Results</p>
+                <strong>Verified</strong>
+                <small>Semester 2, 2025/2026</small>
+              </div>
+            </article>
+          </div>
+
+          <div class="two-column">
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Academic progress</p>
+                  <h3>Current programme</h3>
+                </div>
+                <span class="badge success">Active student</span>
+              </div>
+              <div class="programme-row">
+                <div class="progress-ring"><span>72%</span></div>
+                <div>
+                  <h4>BSc Computer Science</h4>
+                  <p>Year 3 · Semester 2</p>
+                  <p>Student ID: <strong>UNIMAK/CS/2026/12036</strong></p>
+                  <p>Registered credits: <strong>18</strong></p>
+                </div>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Recent activity</p>
+                  <h3>Audit trail</h3>
+                </div>
+                <button id="refreshActivity" class="btn ghost compact" type="button">Refresh</button>
+              </div>
+              <ul id="activityList" class="activity-list">
+                <li><span class="dot success-dot"></span><div><strong>Results verified</strong><small>Identity and course registration matched</small></div><time>Today</time></li>
+                <li><span class="dot"></span><div><strong>Course registration approved</strong><small>Academic Affairs</small></div><time>18 Jul</time></li>
+                <li><span class="dot"></span><div><strong>Profile updated</strong><small>Phone number confirmed</small></div><time>15 Jul</time></li>
+              </ul>
+            </article>
+          </div>
+
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Quick access</p>
+                <h3>Common tasks</h3>
+              </div>
+            </div>
+            <div class="quick-grid">
+              <button class="quick-card quick-nav" data-target="registrationView"><span>✓</span><strong>Register courses</strong><small>Select semester courses</small></button>
+              <button class="quick-card quick-nav" data-target="feesView"><span>₦</span><strong>Pay fees</strong><small>Receive confirmed receipt</small></button>
+              <button class="quick-card quick-nav" data-target="hostelView"><span>⌂</span><strong>Apply for hostel</strong><small>View allocation status</small></button>
+              <button class="quick-card quick-nav" data-target="examsView"><span>★</span><strong>View results</strong><small>Display verified grades</small></button>
+            </div>
+          </article>
+        </section>
+
+        <!-- APPLICATION -->
+        <section id="applicationView" class="view">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Registry</p>
+              <h2>Application and admission</h2>
+              <p>Application intake, decision and official student record creation are managed by Registry.</p>
+            </div>
+            <span class="badge success">Accepted</span>
+          </div>
+
+          <div class="two-column">
+            <article class="panel">
+              <h3>Application record</h3>
+              <dl class="details-list">
+                <div><dt>Applicant ID</dt><dd>APP-2026-12036</dd></div>
+                <div><dt>Applicant name</dt><dd>ISHMEAL FOFANAH</dd></div>
+                <div><dt>Programme</dt><dd>BSc Computer Science</dd></div>
+                <div><dt>Entry year</dt><dd>2026/2027</dd></div>
+                <div><dt>Application date</dt><dd>07 JULY 2026</dd></div>
+                <div><dt>Decision</dt><dd><span class="badge success">Accepted</span></dd></div>
+              </dl>
+            </article>
+
+            <article class="panel">
+              <h3>Admission journey</h3>
+              <ol class="timeline">
+                <li class="done"><span>1</span><div><strong>Application submitted</strong><small>Documents received by Registry</small></div></li>
+                <li class="done"><span>2</span><div><strong>Application reviewed</strong><small>Entry requirements verified</small></div></li>
+                <li class="done"><span>3</span><div><strong>Admission approved</strong><small>Decision recorded by Registry</small></div></li>
+                <li class="done"><span>4</span><div><strong>Student record created</strong><small>Unique student ID generated</small></div></li>
+              </ol>
+            </article>
+          </div>
+
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Official document</p>
+                <h3>Admission letter</h3>
+              </div>
+              <button id="downloadAdmission" class="btn secondary" type="button">Download letter</button>
+            </div>
+            <div class="document-preview">
+              <strong>Offer of Admission — BSc Computer Science</strong>
+              <p>Your admission has been approved and linked to student ID <strong>UNIMAK/CS/2026/12036</strong>.</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- REGISTRATION -->
+        <section id="registrationView" class="view">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Academic Affairs</p>
+              <h2>Semester course registration</h2>
+              <p>Select courses assigned to your programme and submit them for Academic Affairs approval.</p>
+            </div>
+            <span id="registrationBadge" class="badge success">Completed</span>
+          </div>
+
+          <article class="panel">
+            <div class="registration-summary">
+              <div>
+                <small>Programme</small>
+                <strong>BSc Computer Science</strong>
+              </div>
+              <div>
+                <small>Level</small>
+                <strong>Year 3</strong>
+              </div>
+              <div>
+                <small>Semester</small>
+                <strong>Semester 1</strong>
+              </div>
+              <div>
+                <small>Selected credits</small>
+                <strong id="creditTotal">18</strong>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Select</th>
+                    <th>Course code</th>
+                    <th>Course title</th>
+                    <th>Credits</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="courseTable">
+                  <tr>
+                    <td><input class="course-check" type="checkbox" data-credit="3" checked /></td>
+                    <td>CS3232</td>
+                    <td>System Analysis and Design</td>
+                    <td>3</td>
+                    <td><span class="badge neutral">Core</span></td>
+                  </tr>
+                  <tr>
+                    <td><input class="course-check" type="checkbox" data-credit="3" checked /></td>
+                    <td>CS3214</td>
+                    <td>Database Systems</td>
+                    <td>3</td>
+                    <td><span class="badge neutral">Core</span></td>
+                  </tr>
+                  <tr>
+                    <td><input class="course-check" type="checkbox" data-credit="3" checked /></td>
+                    <td>CS3240</td>
+                    <td>Web Application Development</td>
+                    <td>3</td>
+                    <td><span class="badge neutral">Core</span></td>
+                  </tr>
+                  <tr>
+                    <td><input class="course-check" type="checkbox" data-credit="3" checked /></td>
+                    <td>CS3251</td>
+                    <td>Artificial Intelligence</td>
+                    <td>3</td>
+                    <td><span class="badge neutral">Core</span></td>
+                  </tr>
+                  <tr>
+                    <td><input class="course-check" type="checkbox" data-credit="3" checked /></td>
+                    <td>CS3260</td>
+                    <td>Computer Networks</td>
+                    <td>3</td>
+                    <td><span class="badge neutral">Core</span></td>
+                  </tr>
+                  <tr>
+                    <td><input class="course-check" type="checkbox" data-credit="3" checked /></td>
+                    <td>CS3272</td>
+                    <td>Research Methods</td>
+                    <td>3</td>
+                    <td><span class="badge warning">Elective</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="action-row">
+              <p id="registrationMessage" class="inline-message success-message">Registration approved by Academic Affairs.</p>
+              <button id="submitRegistration" class="btn primary" type="button">Submit registration</button>
+            </div>
+          </article>
+        </section>
+
+        <!-- FEES -->
+        <section id="feesView" class="view">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Finance Office</p>
+              <h2>Fees and guaranteed payment confirmation</h2>
+              <p>Every confirmed payment receives an immediate transaction status and downloadable receipt.</p>
+            </div>
+            <span id="feeStatusBadge" class="badge warning">Part payment</span>
+          </div>
+
+          <div class="stats-grid fee-stats">
+            <article class="stat-card">
+              <span class="stat-icon">₦</span>
+              <div><p>Total assessed</p><strong>SLE 8,500</strong><small>2026/2027</small></div>
+            </article>
+            <article class="stat-card">
+              <span class="stat-icon">✓</span>
+              <div><p>Paid</p><strong id="paidAmount">SLE 6,000</strong><small>Confirmed transactions</small></div>
+            </article>
+            <article class="stat-card">
+              <span class="stat-icon">!</span>
+              <div><p>Outstanding</p><strong id="outstandingAmount">SLE 2,500</strong><small id="outstandingNote">Due 31 August 2026</small></div>
+            </article>
+          </div>
+
+          <div class="two-column">
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Current balance</p>
+                  <h3 id="balanceHeading">SLE 2,500 outstanding</h3>
+                </div>
+                <button id="openPaymentModal" class="btn primary" type="button">Make payment</button>
+              </div>
+
+              <div class="payment-protection">
+                <div>✓</div>
+                <p><strong>Guaranteed confirmation</strong><br />A payment is not marked complete until the payment reference, student ID and Finance record all match.</p>
+              </div>
+
+              <dl class="details-list">
+                <div><dt>Student ID</dt><dd>UNIMAK/CS/2026/0142</dd></div>
+                <div><dt>Fee category</dt><dd>Tuition and technology fee</dd></div>
+                <div><dt>Academic year</dt><dd>2026/2027</dd></div>
+                <div><dt>Finance verification</dt><dd><span id="financeVerification" class="badge warning">Awaiting balance</span></dd></div>
+              </dl>
+            </article>
+
+            <article id="receiptPanel" class="panel receipt-panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Latest confirmation</p>
+                  <h3>Official receipt</h3>
+                </div>
+                <span id="receiptStatus" class="badge success">Confirmed</span>
+              </div>
+              <div id="receiptContent" class="receipt-content">
+                <div class="receipt-logo">UM</div>
+                <h4>University of Makeni</h4>
+                <p>Finance Office Payment Receipt</p>
+                <hr />
+                <dl class="receipt-grid">
+                  <div><dt>Receipt number</dt><dd id="receiptNumber">UMR-2026-000892</dd></div>
+                  <div><dt>Transaction reference</dt><dd id="transactionReference">TXN-5C21A9</dd></div>
+                  <div><dt>Student</dt><dd>Alkali Marcel</dd></div>
+                  <div><dt>Student ID</dt><dd>UNIMAK/CS/2026/0142</dd></div>
+                  <div><dt>Amount</dt><dd id="receiptAmount">SLE 6,000</dd></div>
+                  <div><dt>Status</dt><dd><strong>CONFIRMED</strong></dd></div>
+                  <div><dt>Date and time</dt><dd id="receiptDate">18 July 2026, 10:42</dd></div>
+                  <div><dt>Verified by</dt><dd>Finance Office System</dd></div>
+                </dl>
+              </div>
+              <div class="action-row">
+                <p class="inline-message success-message">Receipt linked to the correct student record.</p>
+                <button id="printReceipt" class="btn secondary" type="button">Print receipt</button>
+              </div>
+            </article>
+          </div>
+
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Audit trail</p>
+                <h3>Payment history</h3>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Date</th><th>Reference</th><th>Description</th><th>Amount</th><th>Status</th></tr></thead>
+                <tbody id="paymentHistory">
+                  <tr><td>18 Jul 2026</td><td>TXN-5C21A9</td><td>Tuition part payment</td><td>SLE 6,000</td><td><span class="badge success">Confirmed</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- HOSTEL -->
+        <section id="hostelView" class="view">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Hostels and Accommodation Office</p>
+              <h2>Hostel application and allocation</h2>
+              <p>Room allocation is linked to occupancy records and hostel fee status.</p>
+            </div>
+            <span id="hostelBadge" class="badge neutral">Not allocated</span>
+          </div>
+
+          <div class="two-column">
+            <article class="panel">
+              <h3>Accommodation request</h3>
+              <form id="hostelForm" class="form-grid">
+                <label>Preferred hostel
+                  <select id="hostelChoice">
+                    <option>Fatima Hostel</option>
+                    <option>St. Joseph Hostel</option>
+                    <option>St. Augustine Hostel</option>
+                  </select>
+                </label>
+                <label>Room preference
+                  <select id="roomPreference">
+                    <option>Shared room</option>
+                    <option>Single room</option>
+                  </select>
+                </label>
+                <label>Emergency contact
+                  <input id="emergencyContact" type="tel" value="+232 76 555 000" />
+                </label>
+                <label>Special consideration
+                  <textarea id="specialConsideration" rows="3" placeholder="Optional"></textarea>
+                </label>
+                <button class="btn primary" type="submit">Submit hostel request</button>
+              </form>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Allocation result</p>
+                  <h3 id="allocationHeading">No room allocated</h3>
+                </div>
+              </div>
+              <div id="allocationPlaceholder" class="empty-state">
+                <span>⌂</span>
+                <h4>Submit an application</h4>
+                <p>The Accommodation Office will verify your fee status and available rooms.</p>
+              </div>
+              <div id="allocationDetails" class="hidden">
+                <div class="allocation-card">
+                  <span class="badge success">Allocated</span>
+                  <h3>Fatima Hostel · Room F-204</h3>
+                  <p>Shared room · Bed B</p>
+                </div>
+                <dl class="details-list">
+                  <div><dt>Occupancy status</dt><dd>Reserved</dd></div>
+                  <div><dt>Hostel fee status</dt><dd><span class="badge success">Verified</span></dd></div>
+                  <div><dt>Reporting date</dt><dd>05 September 2026</dd></div>
+                </dl>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- EXAMINATIONS -->
+        <section id="examsView" class="view">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Examinations Office</p>
+              <h2>Verified examination results</h2>
+              <p>Grades are displayed only after student identity, programme and registered courses match.</p>
+            </div>
+            <span id="examStatusBadge" class="badge success">Verified</span>
+          </div>
+
+          <article class="panel verification-panel">
+            <div class="verification-header">
+              <div>
+                <p class="eyebrow">Pre-release verification</p>
+                <h3>Identity and enrolment checks</h3>
+              </div>
+              <button id="runVerification" class="btn primary" type="button">Verify and display results</button>
+            </div>
+
+            <div class="verification-grid">
+              <div class="check-card passed">
+                <span>✓</span>
+                <div><strong>Student ID matched</strong><small>UNIMAK/CS/2026/0142</small></div>
+              </div>
+              <div class="check-card passed">
+                <span>✓</span>
+                <div><strong>Programme matched</strong><small>BSc Computer Science</small></div>
+              </div>
+              <div class="check-card passed">
+                <span>✓</span>
+                <div><strong>Registered courses matched</strong><small>6 of 6 courses confirmed</small></div>
+              </div>
+              <div class="check-card passed">
+                <span>✓</span>
+                <div><strong>Grades approved</strong><small>Examinations Office release authorised</small></div>
+              </div>
+            </div>
+          </article>
+
+          <article id="resultsPanel" class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Semester 2 · 2025/2026</p>
+                <h3>Official results statement</h3>
+              </div>
+              <button id="printResults" class="btn secondary" type="button">Print results</button>
+            </div>
+
+            <div class="identity-banner">
+              <div><small>Student name</small><strong>Alkali Marcel</strong></div>
+              <div><small>Student ID</small><strong>UNIMAK/CS/2026/0142</strong></div>
+              <div><small>Programme</small><strong>BSc Computer Science</strong></div>
+              <div><small>Level</small><strong>Year 3</strong></div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Course code</th><th>Course title</th><th>Credit</th><th>Grade</th><th>Quality point</th><th>Verification</th></tr></thead>
+                <tbody>
+                  <tr><td>CS3110</td><td>Software Engineering</td><td>3</td><td>A</td><td>15.0</td><td><span class="badge success">Matched</span></td></tr>
+                  <tr><td>CS3122</td><td>Operating Systems</td><td>3</td><td>B+</td><td>13.5</td><td><span class="badge success">Matched</span></td></tr>
+                  <tr><td>CS3134</td><td>Data Structures</td><td>3</td><td>A-</td><td>14.1</td><td><span class="badge success">Matched</span></td></tr>
+                  <tr><td>CS3141</td><td>Human Computer Interaction</td><td>3</td><td>B</td><td>12.0</td><td><span class="badge success">Matched</span></td></tr>
+                  <tr><td>CS3150</td><td>Computer Architecture</td><td>3</td><td>B+</td><td>13.5</td><td><span class="badge success">Matched</span></td></tr>
+                  <tr><td>CS3162</td><td>Entrepreneurship</td><td>3</td><td>A</td><td>15.0</td><td><span class="badge success">Matched</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="result-summary">
+              <div><small>Total credits</small><strong>18</strong></div>
+              <div><small>Semester GPA</small><strong>4.62</strong></div>
+              <div><small>Academic standing</small><strong>Good standing</strong></div>
+              <div><small>Release status</small><strong class="success-text">Verified and released</strong></div>
+            </div>
+          </article>
+        </section>
+
+        <!-- PROFILE -->
+        <section id="profileView" class="view">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Official student record</p>
+              <h2>Student profile</h2>
+              <p>Registry maintains the authoritative student identity used by every connected department.</p>
+            </div>
+            <span class="badge success">Identity verified</span>
+          </div>
+
+          <div class="two-column">
+            <article class="panel profile-card">
+              <div class="large-avatar">AM</div>
+              <h3>Alkali Marcel</h3>
+              <p>BSc Computer Science</p>
+              <span class="badge success">Active</span>
+              <hr />
+              <dl class="details-list">
+                <div><dt>Student ID</dt><dd>UNIMAK/CS/2026/0142</dd></div>
+                <div><dt>Registry number</dt><dd>REG-2026-0142</dd></div>
+                <div><dt>Entry year</dt><dd>2026/2027</dd></div>
+                <div><dt>Current level</dt><dd>Year 3</dd></div>
+              </dl>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Contact details</p>
+                  <h3>Update profile</h3>
+                </div>
+              </div>
+              <form id="profileForm" class="form-grid two">
+                <label>Full name<input type="text" value="Alkali Marcel" disabled /></label>
+                <label>Student ID<input type="text" value="UNIMAK/CS/2026/0142" disabled /></label>
+                <label>Email<input id="profileEmail" type="email" value="alkali.marcel@student.unimak.edu.sl" /></label>
+                <label>Phone<input id="profilePhone" type="tel" value="+232 76 555 000" /></label>
+                <label>Home district<select><option>Bombali</option><option>Western Area</option><option>Bo</option><option>Kenema</option></select></label>
+                <label>Address<input id="profileAddress" type="text" value="Makeni, Sierra Leone" /></label>
+                <button class="btn primary" type="submit">Save changes</button>
+              </form>
+            </article>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <!-- PAYMENT MODAL -->
+  <div id="paymentModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="paymentModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">Secure payment</p>
+          <h2 id="paymentModalTitle">Pay outstanding fees</h2>
+        </div>
+        <button id="closePaymentModal" class="icon-btn" type="button" aria-label="Close payment window">✕</button>
+      </div>
+
+      <form id="paymentForm" class="form-grid">
+        <label>Student ID
+          <input type="text" value="UNIMAK/CS/2026/0142" readonly />
+        </label>
+        <label>Amount
+          <input id="paymentAmountInput" type="number" min="1" max="2500" value="2500" required />
+        </label>
+        <label>Payment method
+          <select id="paymentMethod">
+            <option>Orange Money</option>
+            <option>Afrimoney</option>
+            <option>Bank card</option>
+            <option>Bank deposit reference</option>
+          </select>
+        </label>
+        <label>Phone or deposit reference
+          <input id="payerReference" type="text" value="+232 76 555 000" required />
+        </label>
+
+        <div class="payment-checklist">
+          <p><span>1</span> Payment request submitted</p>
+          <p><span>2</span> Provider reference received</p>
+          <p><span>3</span> Student ID and amount matched</p>
+          <p><span>4</span> Finance receipt generated</p>
+        </div>
+
+        <button id="confirmPaymentButton" class="btn primary full" type="submit">Confirm payment and generate receipt</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
